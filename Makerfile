@@ -1,0 +1,23 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Werror -O2 -fPIC -pthread
+LDFLAGS = -shared
+
+LIB_NAME = liblogger.so
+APP_NAME = log_app
+
+.PHONY: all clean lib app
+
+all: lib app
+
+lib: $(LIB_NAME)
+
+app: $(APP_NAME)
+
+$(LIB_NAME): Logger.cpp Logger.h
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ Logger.cpp
+
+$(APP_NAME): main.cpp $(LIB_NAME)
+	$(CXX) -std=c++17 -Wall -Wextra -pthread main.cpp -L. -llogger -Wl,-rpath,. -o $@
+
+clean:
+	rm -f $(LIB_NAME) $(APP_NAME) *.o
